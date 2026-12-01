@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Faculty Portal secrets & runtime data (never commit) ---
+teacher_tokens.json
+od_records.json
+OD_Report.xlsx
+data/

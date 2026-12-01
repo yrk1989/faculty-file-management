@@ -2,7 +2,7 @@ import json
 import os
 import threading
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+DATA_DIR = os.environ.get("DATA_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 
 _lock = threading.RLock()   # FastAPI runs plain `def` routes in threads

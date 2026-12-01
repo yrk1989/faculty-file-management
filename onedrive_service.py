@@ -1,4 +1,3 @@
-
 import os
 import re
 import io
@@ -24,10 +23,12 @@ CLIENT_SECRET = os.environ.get("CLIENT_SECRET")
 
 AUTHORITY = "https://login.microsoftonline.com/common"
 SCOPES = ["Files.ReadWrite"]
-REDIRECT_URI = "http://localhost:5000/callback"
+REDIRECT_URI = os.environ.get("REDIRECT_URI", "http://localhost:5000/callback")
 
-TOKEN_FILE = "teacher_tokens.json"
-OD_FILE = "od_records.json"
+_DATA = os.environ.get("DATA_DIR") or "."
+os.makedirs(_DATA, exist_ok=True)
+TOKEN_FILE = os.path.join(_DATA, "teacher_tokens.json")
+OD_FILE = os.path.join(_DATA, "od_records.json")
 
 GRAPH_BASE = "https://graph.microsoft.com/v1.0"
 

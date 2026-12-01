@@ -7,13 +7,13 @@ from typing import Literal
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, FileResponse
 from pydantic import BaseModel
 
 import onedrive_service as od
 import storage
 
-FRONTEND = "http://localhost:3000"
+FRONTEND = os.environ.get("FRONTEND_URL", "http://localhost:3000").rstrip("/")
 
 app = FastAPI(title="Faculty Portal API")
 
@@ -368,5 +368,11 @@ def od_report(admin_id: int):
     if not result["success"]:
         raise HTTPException(403, result["error"])
     return result
+# Serve the website from the same server (one deployment does everything)
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"))
+
+
 from faculty_profile import router as faculty_router
 app.include_router(faculty_router)
