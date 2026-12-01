@@ -371,7 +371,7 @@ def od_report(admin_id: int):
 # Serve the website from the same server (one deployment does everything)
 @app.get("/", include_in_schema=False)
 def home():
-    return FileResponse(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"))
+    return FileResponse(os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend", "index.html"))
 
 
 from faculty_profile import router as faculty_router
